@@ -4,7 +4,7 @@ export default function MyForm(){
     //   const [nameInput , setNameInput]= useState("");
     //   const [EmailInput , setEmailInput]= useState("");
 
-      const [formInput , setInput] = useState({name:"", email:"" , age:""});
+      const [formInput , setInput] = useState({name:"", email:"" , age:"" ,general:"",isstudent:false ,country:"" ,status:""});
   return (
         <form onSubmit={(event)=> { event.preventDefault(); console.log(formInput)}}>
             <label>Name :</label>
@@ -30,6 +30,45 @@ export default function MyForm(){
                 setInput({...formInput , age:event.target.value})
                 }}/>
              <hr/>
+             <label>are you student</label>
+             <input type="checkbox" checked={formInput.isstudent} onChange={(event)=>{
+                if(event.target.value == "on") 
+                setInput({...formInput, isstudent: true})
+                else{
+                setInput({...formInput, isstudent: false})
+           
+                }
+             }}/>
+             <hr/>
+             <select value={formInput.country} onChange={(event)=>{
+                setInput({...formInput , country:event.target.value})
+             }}>
+                <option>KSA</option>
+                <option>DZA</option>
+                <option>SYR</option>
+             </select>
+             <hr/>
+             <div>
+             <input value="student" type="radio" name="status" checked={formInput.status == "student"} onChange={(event)=>{
+                setInput({...formInput , status : event.target.value})
+             }}/>
+             student
+             <input value="teacher" type="radio" name="status" checked={formInput.status == "teacher"} onChange={(event)=>{
+                setInput({...formInput , status : event.target.value})
+             }}/>
+             teacher
+            
+             </div>
+             <hr/>
+             <label>general info</label>
+             <textarea style={{resize:"none",height:"15px"}}
+             value={formInput.general}
+             onChange={(event)=>{
+                setInput({...formInput,general:event.target.value});
+             }}/> 
+               
+             <br/>
+             <br/>
             <button >Submit</button>
 
         </form>
